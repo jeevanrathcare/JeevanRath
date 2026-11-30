@@ -1,1 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Jeevan Rath</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <button onclick="window.location.href='menu.html'" class="icon-btn">☰ Menu</button>
+        </div>
+        <div class="nav-center">
+            <!-- Full Screen Button -->
+            <button onclick="toggleFullScreen()" class="icon-btn">⛶ Full Screen</button>
+        </div>
+        <div class="nav-right">
+            <button class="icon-btn" onclick="alert('Settings page coming soon!')">⚙️ Settings</button>
+            <button onclick="window.location.href='profile.html'" class="icon-btn">👤 Profile</button>
+        </div>
+    </nav>
 
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <button class="book-now-btn" onclick="window.location.href='booking.html'">BOOK NOW</button>
+        
+        <div class="hero-content">
+            <h1>Book Nearby Hospitals &<br>Doctors — 100% FREE!</h1>
+            <ul>
+                <li>Instant Slot Booking</li>
+                <li>Direct WhatsApp Slip</li>
+                <li>24/7 Emergency Support</li>
+            </ul>
+        </div>
+        <p class="tagline">Professional Health & Emergency Services.</p>
+    </div>
+
+    <!-- Full Screen Script -->
+    <script>
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
