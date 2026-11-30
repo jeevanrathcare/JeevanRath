@@ -249,3 +249,187 @@ function closeImageViewer() {
 if(document.getElementById('tableBody')) {
     renderTable();
 }
+// ==========================================
+// 4. BOOKING PAGE (NAGPUR OPENSTREETMAP & APIs)
+// ==========================================
+
+let allHospitals = []; // To store all fetched data
+let myMap = null; // Map variable
+let userLat = 21.1458; // Default Nagpur Center
+let userLon = 79.0882;
+
+// 1. Initialize Map & Load Hospitals
+if(document.getElementById('map')) {
+    // Leaflet Map Setup (OpenStreetMap)
+    myMap = L.map('map').setView([userLat, userLon], 12);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors'
+    }).addTo(myMap);
+
+    // Load all Nagpur hospitals by default via Overpass API
+    fetchNagpurHospitals();
+}
+
+// 2. Fetch Default Hospitals from Overpass API
+async function fetchNagpurHospitals() {
+    const overpassUrl = `https://overpass-api.de/api/interpreter?data=[out:json];node["amenity"="hospital"](21.0300,78.9500,21.2600,79.2200);out;`;
+    
+    try {
+        const response = await fetch(overpassUrl);
+        const data = await response.json();
+        
+        allHospitals = data.elements.map(node => {
+            return {
+                name: node.tags.name || "Unknown Hospital",
+                address: (node.tags["addr:street"] || node.tags["addr:suburb"] || "Nagpur Area"),
+                specialty: node.tags["healthcare:speciality"] || "General",
+                lat: node.lat,
+                lon: node.lon
+            };
+        });
+        
+        calculateDistancesAndRender();
+    } catch (error) {
+        console.error("Overpass API Error:", error);
+        // Fallback mock data if API fails
+        allHospitals = [
+            { name: "AIIMS Nagpur", address: "MIHAN", specialty: "General", lat: 21.0563, lon: 79.0508 },
+            { name: "GMC Nagpur", address: "Hanuman Nagar", specialty: "General", lat: 21.1353, lon: 79.1000 },
+            { name: "Wockhardt Hospital", address: "Dhantoli", specialty: "Heart", lat: 21.1320, lon: 79.0850 }
+        ];
+        calculateDistancesAndRender();
+    }
+}
+
+// 3. Distance Calculation (Haversine Formula)
+function calculateDistance(lat1, lon1, lat2, lon2) {
+    const R = 6371; // Earth radius in km
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+              Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+              Math.sin(dLon/2) * Math.sin(dLon/2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    return (R * c).toFixed(1); // Return distance in km
+}
+
+// 4. Calculate Distances and Render
+function calculateDistancesAndRender() {
+    allHospitals.forEach(hos => {
+        hos.distance = parseFloat(calculateDistance(userLat, userLon, hos.lat, hos.lon));
+    });
+    
+    // Always sort nearest to farthest
+    allHospitals.sort((a, b) => a.distance - b.distance);
+    
+    applyFilters();
+}
+
+// 5. Render Hospital List UI
+function renderHospitals(hospitals) {
+    const listDiv = document.getElementById('hospitalList');
+    listDiv.innerHTML = '';
+
+    if(hospitals.length === 0) {
+        listDiv.innerHTML = '<p style="text-align:center;">No hospitals found in this area/filter.</p>';
+        return;
+    }
+
+    hospitals.forEach(hos => {
+        const card = document.createElement('div');
+        card.className = 'hospital-card';
+        card.innerHTML = `
+            <h3>${hos.name}</h3>
+            <p><strong>📍 Location:</strong> ${hos.address}</p>
+            <p><span class="badge">${hos.specialty}</span> | <strong>${hos.distance} km away</strong></p>
+            <div class="hospital-actions">
+                <button class="btn-book" onclick="bookSlot('${hos.name}')">Book Appointment</button>
+            </div>
+        `;
+        listDiv.appendChild(card);
+    });
+}
+
+// 6. Apply Filters
+function applyFilters() {
+    const distFilter = document.getElementById('filterDistance').value;
+    const specFilter = document.getElementById('filterSpecialty').value;
+    
+    let filtered = allHospitals;
+
+    // Distance Filter
+    if(distFilter === 'short') filtered = filtered.filter(h => h.distance <= 4);
+    if(distFilter === 'medium') filtered = filtered.filter(h => h.distance > 4 && h.distance <= 10);
+    if(distFilter === 'long') filtered = filtered.filter(h => h.distance > 10 && h.distance <= 18);
+
+    // Specialty Filter
+    if(specFilter !== 'all') {
+        filtered = filtered.filter(h => h.specialty.toLowerCase().includes(specFilter.toLowerCase()) || 
+                                        (h.name.toLowerCase().includes(specFilter.toLowerCase())));
+    }
+
+    renderHospitals(filtered);
+}
+
+// 7. Live Search using Photon API
+async function searchHospital(event) {
+    const query = document.getElementById('searchInput').value;
+    if(query.length < 3) return; // Search only if 3+ characters
+
+    const photonUrl = `https://photon.komoot.io/api/?q=${query}&lat=21.1458&lon=79.0882&bbox=78.9500,21.0300,79.2200,79.2600&limit=30`;
+
+    try {
+        const response = await fetch(photonUrl);
+        const data = await response.json();
+        
+        let searchResults = data.features
+            .filter(f => f.properties.countrycode === "IN" && f.properties.name)
+            .map(f => {
+                return {
+                    name: f.properties.name,
+                    address: f.properties.street || f.properties.city || "Nagpur Area",
+                    specialty: f.properties.osm_value || "General",
+                    lat: f.geometry.coordinates[1],
+                    lon: f.geometry.coordinates[0]
+                };
+            });
+
+        // If search returns results, show them directly
+        if(searchResults.length > 0) {
+            allHospitals = searchResults;
+            calculateDistancesAndRender();
+        }
+    } catch (error) {
+        console.error("Search API Error:", error);
+    }
+}
+
+// 8. Get User Location
+function getLocationAndSearch() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            (position) => {
+                userLat = position.coords.latitude;
+                userLon = position.coords.longitude;
+                alert("Location Found! Calculating distances...");
+                
+                // Center map on user
+                if(myMap) myMap.setView([userLat, userLon], 13);
+                
+                // Re-calculate distances from new location
+                calculateDistancesAndRender();
+            },
+            (error) => {
+                alert("Location access denied. Showing default Nagpur center.");
+            }
+        );
+    } else {
+        alert("Geolocation is not supported by this browser.");
+    }
+}
+
+// 9. Booking Alert
+function bookSlot(hospitalName) {
+    // Yaha aap WhatsApp API link laga sakte hain
+    alert(`Booking request sent for ${hospitalName}.\nYou will receive a WhatsApp confirmation shortly!`);
+}
