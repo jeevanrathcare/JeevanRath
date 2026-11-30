@@ -3,49 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Book Slot</title>
+    <title>Book Slot - Jeevan Rath</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="booking-body">
     <div class="booking-header">
-        <button onclick="window.history.back()" class="back-btn">◀</button>
+        <button onclick="window.location.href='home.html'" class="back-btn">◀</button>
         <h2>Search for nearest hospitals</h2>
-        <p>Please fill in the data completely and correctly.</p>
+        <p>Nagpur City - 100% FREE Live Map</p>
+    </div>
+
+    <!-- SEARCH BAR -->
+    <div class="search-bar-container">
+        <input type="text" id="searchInput" placeholder="Search hospital or area (e.g. AIIMS, Dharampeth)..." onkeyup="searchHospital(event)">
+        <button onclick="getLocationAndSearch()">📍 Find Near Me</button>
     </div>
 
     <!-- Map & Filter Section -->
     <div class="map-section">
-        <div id="map-placeholder">
-            <button class="search-btn" onclick="getLocationAndSearch()">📍 Find My Location</button>
-            <!-- Google Maps API yaha integrate hoga -->
-        </div>
+        <!-- REAL MAP WILL LOAD HERE -->
+        <div id="map" style="height: 350px; width: 100%; border-radius: 10px; margin-bottom: 15px; z-index: 1;"></div>
         
         <div class="filters">
-            <select id="filterDistance">
-                <option value="all">Distance</option>
-                <option value="5">Within 5 km</option>
-                <option value="10">Within 10 km</option>
+            <select id="filterDistance" onchange="applyFilters()">
+                <option value="all">All Distances</option>
+                <option value="short">Short (0 - 4 km)</option>
+                <option value="medium">Medium (4 - 10 km)</option>
+                <option value="long">Long (10 - 18 km)</option>
             </select>
-            <select id="filterBed">
-                <option value="all">Bed Availability</option>
-                <option value="yes">Available</option>
-            </select>
-            <select id="filterBlood">
-                <option value="all">Blood Availability</option>
-                <option value="yes">Available</option>
-            </select>
-            <select id="filterAmbulance">
-                <option value="all">Ambulance Availability</option>
-                <option value="yes">Available</option>
+            <select id="filterSpecialty" onchange="applyFilters()">
+                <option value="all">All Specialties</option>
+                <option value="general">General</option>
+                <option value="dental">Dental</option>
+                <option value="eye">Eye</option>
+                <option value="heart">Heart/Cardiology</option>
+                <option value="children">Children/Pediatrics</option>
             </select>
         </div>
     </div>
 
     <!-- Hospital List Results -->
     <div id="hospitalList" class="hospital-list">
-        <!-- Data will be fetched from Google Sheets (Mocked here) -->
+        <p style="text-align:center; color:gray;">Loading hospitals in Nagpur...</p>
     </div>
 
+    <!-- Leaflet Map Library (FREE Map) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
