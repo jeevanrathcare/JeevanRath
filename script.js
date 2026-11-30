@@ -108,19 +108,34 @@ function closeModal() {
     stopWebcam();
 }
 
-// Webcam Logic
+// Webcam Logic (Back Camera Fixed)
 function startWebcam() {
     document.getElementById('imagePreview').style.display = 'none';
     document.getElementById('webcamContainer').style.display = 'block';
     
+    // Back camera force karne ke liye facingMode add kiya hai
+    const constraints = { 
+        video: { 
+            facingMode: "environment" 
+        } 
+    };
+
     if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-        navigator.mediaDevices.getUserMedia({ video: true })
+        navigator.mediaDevices.getUserMedia(constraints)
             .then(function (stream) {
                 webcamStream = stream;
                 document.getElementById('webcamVideo').srcObject = stream;
             })
             .catch(function (error) {
-                alert("Webcam access denied or not found.");
+                // Agar phone back camera support nahi karta, toh default try karega
+                navigator.mediaDevices.getUserMedia({ video: true })
+                    .then(function (stream) {
+                        webcamStream = stream;
+                        document.getElementById('webcamVideo').srcObject = stream;
+                    })
+                    .catch(function (err) {
+                        showToast("Camera access denied or not found.", true);
+                    });
             });
     }
 }
@@ -148,7 +163,6 @@ function capturePhoto() {
     document.getElementById('webcamContainer').style.display = 'none';
     stopWebcam();
 }
-
 // Gallery Upload Logic
 function handleFileSelect(event) {
     const file = event.target.files[0];
