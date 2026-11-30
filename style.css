@@ -319,3 +319,7 @@ th { background: #001f3f; color: white; }
     font-size: 12px;
     font-weight: bold;
 }
+<!--323,324,325-->
+#toast {
+    pointer-events: none !important;
+}
