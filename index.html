@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jeevan Rath - Login</title>
+    <!-- Link to CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="login-body">
@@ -12,14 +13,14 @@
         
         <!-- Registration / Login Form -->
         <div id="loginForm">
-            <input type="text" id="name" placeholder="Full Name">
+            <input type="text" id="name" placeholder="Full Name" required>
             <select id="accountType">
                 <option value="patient">Patient</option>
                 <option value="doctor">Doctor</option>
             </select>
             <input type="text" id="year" placeholder="Year (e.g., 2024)">
-            <input type="email" id="email" placeholder="Email ID">
-            <input type="tel" id="mobile" placeholder="Mobile Number" maxlength="10">
+            <input type="email" id="email" placeholder="Email ID" required>
+            <input type="tel" id="mobile" placeholder="Mobile Number" maxlength="10" required>
             <button onclick="sendOTP()">Send OTP</button>
         </div>
 
@@ -30,6 +31,7 @@
             <button onclick="verifyOTP()">Verify & Login</button>
         </div>
     </div>
+    <!-- Link to JS -->
     <script src="script.js"></script>
 </body>
 </html>
