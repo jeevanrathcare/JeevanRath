@@ -82,14 +82,14 @@ updateClock();
 // ==========================================
 // 3. LOCK / UNLOCK LOGIC
 // ==========================================
-// Saare inputs ko by default read-only/disabled kar denge taaki galti se change na ho
 const lockableFields = ['ambulance', 'blood', 'bed', 'doctor', 'services', 'receptionist'];
 
 lockableFields.forEach(field => {
     let inputElement = document.getElementById(`${field}Status`) || document.getElementById(`${field}List`) || document.getElementById(`${field}Num`);
     if(inputElement) inputElement.disabled = true;
-    document.getElementById(`lock-${field}`).classList.add('locked');
-    document.getElementById(`lock-${field}`).innerHTML = '<i class="fa-solid fa-lock"></i> Locked';
+    let btn = document.getElementById(`lock-${field}`);
+    btn.classList.add('locked');
+    btn.innerHTML = '<i class="fa-solid fa-lock"></i> Locked';
 });
 
 function toggleLock(fieldId) {
@@ -98,14 +98,12 @@ function toggleLock(fieldId) {
     const msg = btn.nextElementSibling;
 
     if (btn.classList.contains('locked')) {
-        // Unlock
         btn.classList.remove('locked');
         btn.classList.add('unlocked');
         btn.innerHTML = '<i class="fa-solid fa-lock-open"></i> Unlock';
         if(inputElement) inputElement.disabled = false;
         msg.style.display = 'block';
     } else {
-        // Lock
         btn.classList.add('locked');
         btn.classList.remove('unlocked');
         btn.innerHTML = '<i class="fa-solid fa-lock"></i> Locked';
@@ -120,7 +118,7 @@ document.getElementById('hospStatus').addEventListener('change', function() {
 });
 
 // ==========================================
-// 4. SAVE DATA (LocalStorage for now)
+// 4. SAVE DATA
 // ==========================================
 function saveDashboardData() {
     const data = {
