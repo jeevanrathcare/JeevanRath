@@ -323,3 +323,178 @@ th { background: #001f3f; color: white; }
 #toast {
     pointer-events: none !important;
 }
+
+/* --- HOSPITAL DASHBOARD CSS --- */
+.dashboard-body {
+    background-color: #eef2f5;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navbar */
+.top-nav {
+    background-color: #001f3f;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    color: white;
+}
+.nav-btn {
+    background: transparent;
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.nav-btn:hover { background: rgba(255,255,255,0.1); }
+
+.dashboard-container {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+/* Top Widgets (Calendar & Clock) */
+.top-widgets {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+.widget-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    flex: 1;
+}
+
+/* Calendar Design (Image jaisa) */
+.calendar-header {
+    background: #0056b3;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-radius: 5px 5px 0 0;
+}
+.cal-nav { background: none; border: none; color: white; font-size: 18px; cursor: pointer; }
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    margin-top: 10px;
+    text-align: center;
+}
+.cal-day-name {
+    font-weight: bold;
+    color: #0056b3;
+    font-size: 12px;
+    padding: 5px 0;
+}
+.cal-date {
+    padding: 10px 0;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+}
+.cal-date:hover { background: #f0f0f0; }
+.cal-date.today { background: #a3005e; color: white; font-weight: bold; } /* Pinkish color as per image */
+
+/* Clock Design */
+.clock-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #001f3f;
+    color: white;
+}
+.timer-display {
+    font-size: 3rem;
+    font-weight: bold;
+    font-family: monospace;
+    color: #00d2ff;
+    margin: 20px 0;
+    text-shadow: 0 0 10px rgba(0,210,255,0.5);
+}
+.current-date { font-size: 1.1rem; color: #ccc; }
+
+/* Info Section */
+.info-section {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+.info-section h2 { margin-bottom: 20px; color: #001f3f; border-bottom: 2px solid #0056b3; padding-bottom: 10px; display: inline-block; }
+
+.form-group { margin-bottom: 15px; display: flex; flex-direction: column; }
+.form-group label { font-weight: bold; margin-bottom: 5px; color: #555; }
+.form-group input, .form-group select { padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; }
+.form-row { display: flex; gap: 15px; }
+.form-row .form-group { flex: 1; }
+
+/* Dynamic Fields (Lock/Unlock) */
+.dynamic-fields { margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px; }
+.field-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border-left: 4px solid #0056b3;
+}
+.field-label { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 200px; }
+.field-label label { font-weight: bold; min-width: 150px; }
+.field-input { padding: 8px; border: 1px solid #ccc; border-radius: 5px; flex: 1; }
+.field-extra { flex: 1; min-width: 150px; }
+.field-extra input { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px; }
+
+.lock-btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.lock-btn.locked { background: #dc3545; color: white; }
+.lock-btn.unlocked { background: #28a745; color: white; }
+
+.lock-msg {
+    width: 100%;
+    font-size: 12px;
+    color: #dc3545;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.save-btn {
+    background: #0056b3;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+    width: 100%;
+    font-weight: bold;
+}
+.save-btn:hover { background: #004494; }
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .top-widgets { flex-direction: column; }
+    .form-row { flex-direction: column; }
+    .field-row { flex-direction: column; align-items: flex-start; }
+    .field-label { width: 100%; justify-content: space-between; }
+    .field-input, .field-extra { width: 100%; }
+}
