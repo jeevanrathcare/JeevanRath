@@ -3,67 +3,130 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jeevan File</title>
+    <title>Jeevan File - Medical Records Vault</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="file-body">
-    <div class="table-container">
-        <button onclick="window.location.href='menu.html'" class="back-btn">◀ Back</button>
-        <h2>My Medical Records</h2>
-        <table id="fileTable">
-            <thead>
-                <tr>
-                    <th>Date</th>
-                    <th>Hospital Name</th>
-                    <th>Prescription</th>
-                    <th>Dr. Name</th>
-                    <th>Disease</th>
-                    <th>Fees</th>
-                    <th>Payment Mode</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody id="tableBody">
-                <!-- Rows JS se aayengi -->
-            </tbody>
-        </table>
-        <button class="add-row-btn" onclick="openAddModal()">+ Add New Record</button>
-    </div>
+    <nav class="navbar">
+        <div class="nav-left">
+            <button onclick="window.location.href='menu.html'" class="icon-btn">◀ Menu</button>
+            <div class="brand-chip" onclick="window.location.href='home.html'">
+                <img src="logo.svg" alt="Jeevan Rath">
+                <span>Jeevan File</span>
+            </div>
+        </div>
+        <div class="nav-right">
+            <button class="icon-btn" onclick="exportRecordsCsv()">⬇️ Export CSV</button>
+            <button class="icon-btn primary-nav-btn" onclick="openAddModal()">+ Add Record</button>
+        </div>
+    </nav>
+
+    <main class="vault-shell">
+        <!-- Summary KPI Cards -->
+        <section class="vault-kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">Total Medical Records</div>
+                <div class="kpi-val" id="kpiTotalRecords">0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Total Medical Spend</div>
+                <div class="kpi-val" id="kpiTotalSpend">₹0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Prescriptions Uploaded</div>
+                <div class="kpi-val" id="kpiPrescriptionCount">0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Latest Visit Date</div>
+                <div class="kpi-val" id="kpiLastVisit" style="font-size:1.2rem;">-</div>
+            </div>
+        </section>
+
+        <!-- Records Table Container -->
+        <section class="table-container">
+            <div class="vault-toolbar">
+                <div>
+                    <h2 style="font-size:1.35rem; font-weight:800; color:#071e38;">My Medical Records</h2>
+                    <p style="font-size:0.84rem; color:#64748b;">Stored securely on device with optional Google Sheet JeevanRecords sync.</p>
+                </div>
+
+                <div class="vault-search-group">
+                    <input type="text" id="vaultSearchInput" placeholder="Search hospital, doctor, disease..." oninput="renderTable()">
+                    <select id="vaultPaymentFilter" onchange="renderTable()">
+                        <option value="all">All Payment Modes</option>
+                        <option value="Online">Online</option>
+                        <option value="Offline">Offline</option>
+                    </select>
+                </div>
+
+                <button class="add-row-btn" onclick="openAddModal()">+ Add New Record</button>
+            </div>
+
+            <div class="table-scroll">
+                <table id="fileTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Hospital Name</th>
+                            <th>Prescription</th>
+                            <th>Dr. Name</th>
+                            <th>Disease</th>
+                            <th>Fees</th>
+                            <th>Payment Mode</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Rows populated dynamically via script.js -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
 
     <!-- POPUP MODAL (Add/Edit Record) -->
     <div id="recordModal" class="modal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal()">&times;</span>
-            <h3 id="modalTitle">Add New Record</h3>
-            
+            <h3 id="modalTitle" style="font-size:1.25rem; font-weight:800; color:#071e38; margin-bottom:14px;">Add New Record</h3>
+
             <input type="hidden" id="editIndex" value="-1">
-            
-            <div class="form-group">
-                <label>Date:</label>
-                <input type="date" id="inputDate">
+
+            <div class="input-row-2">
+                <div class="form-group">
+                    <label>Date:</label>
+                    <input type="date" id="inputDate">
+                </div>
+                <div class="form-group">
+                    <label>Payment Mode:</label>
+                    <select id="inputPayment">
+                        <option value="Online">Online</option>
+                        <option value="Offline">Offline</option>
+                    </select>
+                </div>
             </div>
+
             <div class="form-group">
                 <label>Hospital Name:</label>
                 <input type="text" id="inputHospital" placeholder="Enter hospital name">
             </div>
-            <div class="form-group">
-                <label>Doctor Name:</label>
-                <input type="text" id="inputDoctor" placeholder="Enter doctor name">
+
+            <div class="input-row-2">
+                <div class="form-group">
+                    <label>Doctor Name:</label>
+                    <input type="text" id="inputDoctor" placeholder="Enter doctor name">
+                </div>
+                <div class="form-group">
+                    <label>Fees (₹):</label>
+                    <input type="number" id="inputFees" placeholder="Enter fees">
+                </div>
             </div>
+
             <div class="form-group">
-                <label>Disease:</label>
-                <input type="text" id="inputDisease" placeholder="Enter disease">
-            </div>
-            <div class="form-group">
-                <label>Fees:</label>
-                <input type="number" id="inputFees" placeholder="Enter fees">
-            </div>
-            <div class="form-group">
-                <label>Payment Mode:</label>
-                <select id="inputPayment">
-                    <option value="Online">Online</option>
-                    <option value="Offline">Offline</option>
-                </select>
+                <label>Disease / Diagnosis:</label>
+                <input type="text" id="inputDisease" placeholder="Enter disease or reason">
             </div>
 
             <!-- Prescription Upload Section -->
@@ -74,11 +137,13 @@
                     <button type="button" class="gal-btn" onclick="document.getElementById('galleryInput').click()">🖼️ Gallery Se</button>
                     <input type="file" id="galleryInput" accept="image/*" style="display: none;" onchange="handleFileSelect(event)">
                 </div>
+
                 <!-- Webcam Preview -->
                 <div id="webcamContainer" style="display: none;">
-                    <video id="webcamVideo" autoplay></video>
-                    <button type="button" onclick="capturePhoto()" class="capture-btn">Capture</button>
+                    <video id="webcamVideo" autoplay playsinline></video>
+                    <button type="button" onclick="capturePhoto()" class="capture-btn">Capture Photo</button>
                 </div>
+
                 <!-- Image Preview -->
                 <img id="imagePreview" src="" alt="Preview" style="display: none;">
             </div>
@@ -89,10 +154,11 @@
 
     <!-- FULL SCREEN IMAGE VIEWER -->
     <div id="imageViewerModal" class="modal">
-        <span class="close-btn" onclick="closeImageViewer()">&times;</span>
+        <span class="close-btn" style="color:#fff;" onclick="closeImageViewer()">&times;</span>
         <img id="fullScreenImage" src="" alt="Full Screen Prescription">
     </div>
 
+    <script src="sheet-config.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
