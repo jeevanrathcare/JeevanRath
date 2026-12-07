@@ -4,19 +4,67 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Menu - Jeevan Rath</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="menu-body">
-    <button class="back-btn" onclick="window.history.back()">◀</button>
-    
-    <div class="menu-container">
-        <!-- Jeevan File Button -->
-        <div class="jeevan-file-btn" onclick="window.location.href='jeevanfile.html'">
-            <div class="icon-box">📁</div>
-            <h3>Jeevan File</h3>
+    <nav class="navbar">
+        <div class="nav-left">
+            <button class="icon-btn" onclick="window.location.href='home.html'">◀ Home</button>
+            <div class="brand-chip" onclick="window.location.href='home.html'">
+                <img src="logo.svg" alt="Jeevan Rath">
+                <span>Jeevan Rath</span>
+            </div>
         </div>
-        <p class="menu-text">Helping nurses and allied health professionals find meaningful work and rewarding careers.</p>
-    </div>
+        <div class="nav-center">
+            <div class="sheet-status-pill demo" data-sheet-status-pill onclick="openSettingsModal()">
+                <span class="pulse-dot"></span> Sheet Status
+            </div>
+        </div>
+        <div class="nav-right">
+            <button class="icon-btn" onclick="openSettingsModal()">⚙️ Sheet Settings</button>
+            <button class="icon-btn primary-nav-btn" onclick="window.location.href='profile.html'">👤 Profile</button>
+        </div>
+    </nav>
+
+    <main class="menu-wrapper">
+        <div class="menu-hero-title">
+            <h1>Jeevan Rath Command Hub</h1>
+            <p class="menu-text">
+                Helping nurses, patients, and allied health professionals access selective live hospitals, medical files, and emergency support effortlessly.
+            </p>
+        </div>
+
+        <div class="menu-grid">
+            <!-- Jeevan File Button (Preserved centerpiece) -->
+            <div class="jeevan-file-btn" onclick="window.location.href='jeevanfile.html'">
+                <div class="icon-box">📁</div>
+                <h3>Jeevan File</h3>
+                <p>Personal medical vault for prescriptions (camera or gallery), doctor notes, diseases, and treatment fees.</p>
+            </div>
+
+            <div class="menu-tile" onclick="window.location.href='booking.html'">
+                <div class="icon-box">🗺️</div>
+                <h3>Live Hospital Finder</h3>
+                <p>View selective Google Sheet hospitals on OpenStreetMap with live doctors, beds, ambulances, blood &amp; distance.</p>
+            </div>
+
+            <div class="menu-tile" onclick="window.location.href='profile.html'">
+                <div class="icon-box">🪪</div>
+                <h3>Jeevan ID &amp; Bookings</h3>
+                <p>Access your digital patient ID card, blood group profile, and appointment WhatsApp slips.</p>
+            </div>
+
+            <div class="menu-tile" onclick="openSettingsModal()">
+                <div class="icon-box">📊</div>
+                <h3>Google Sheet Backend</h3>
+                <p>Link your Google Sheet or Apps Script /exec endpoint and download the ready CSV hospital template.</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="sheet-config.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
