@@ -4,52 +4,210 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Book Slot - Jeevan Rath</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="booking-body">
-    <div class="booking-header">
-        <button onclick="window.location.href='home.html'" class="back-btn">◀</button>
-        <h2>Search for nearest hospitals</h2>
-        <p>Nagpur City - 100% FREE Live Map</p>
-    </div>
+    <!-- Top Navbar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <button onclick="window.location.href='home.html'" class="icon-btn">◀ Home</button>
+            <div class="brand-chip" onclick="window.location.href='home.html'">
+                <img src="logo.svg" alt="Jeevan Rath">
+                <span>Jeevan Rath</span>
+            </div>
+        </div>
+        <div class="nav-center">
+            <div class="sheet-status-pill demo" data-sheet-status-pill onclick="openSettingsModal()">
+                <span class="pulse-dot"></span> Syncing Sheet...
+            </div>
+        </div>
+        <div class="nav-right">
+            <button id="manualSyncBtn" class="icon-btn" onclick="syncHospitalsNow(false)">⟳ Sync Google Sheet</button>
+            <button class="icon-btn" onclick="openSettingsModal()">⚙️ Sheet Settings</button>
+        </div>
+    </nav>
 
-    <!-- SEARCH BAR -->
-    <div class="search-bar-container">
-        <input type="text" id="searchInput" placeholder="Search hospital or area (e.g. AIIMS, Dharampeth)..." onkeyup="searchHospital(event)">
-        <button onclick="getLocationAndSearch()">📍 Find Near Me</button>
-    </div>
+    <!-- Header Banner -->
+    <header class="booking-header">
+        <div class="booking-header-inner">
+            <div class="booking-title-group">
+                <h2>Search Selective Nearest Hospitals</h2>
+                <p>Nagpur Selective Network · Live Google Sheet Data (Doctors, Beds, Ambulance, Blood &amp; Exact Distances)</p>
+            </div>
+            <div id="bookingLastSynced" style="font-size: 0.82rem; color: #cbd5e1; font-weight: 600;">
+                Initializing Google Sheet telemetry...
+            </div>
+        </div>
+    </header>
 
-    <!-- Map & Filter Section -->
-    <div class="map-section">
-        <!-- REAL MAP WILL LOAD HERE -->
-        <div id="map" style="height: 350px; width: 100%; border-radius: 10px; margin-bottom: 15px; z-index: 1;"></div>
-        
-        <div class="filters">
-            <select id="filterDistance" onchange="applyFilters()">
-                <option value="all">All Distances</option>
-                <option value="short">Short (0 - 4 km)</option>
-                <option value="medium">Medium (4 - 10 km)</option>
-                <option value="long">Long (10 - 18 km)</option>
-            </select>
-            <select id="filterSpecialty" onchange="applyFilters()">
-                <option value="all">All Specialties</option>
-                <option value="general">General</option>
-                <option value="dental">Dental</option>
-                <option value="eye">Eye</option>
-                <option value="heart">Heart/Cardiology</option>
-                <option value="children">Children/Pediatrics</option>
-            </select>
+    <!-- Search & Filter Control Panel -->
+    <section class="booking-controls-bar">
+        <div class="search-panel">
+            <div class="search-bar-container">
+                <div class="search-input-wrap">
+                    <span class="search-input-icon">🔍</span>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search selective hospital, area, doctor, specialty, or blood group (e.g. AIIMS, Dhantoli, O-)..."
+                        onkeyup="searchHospital(event)"
+                    >
+                </div>
+
+                <select id="localitySelect" class="locality-select" onchange="selectNagpurLocality()">
+                    <option value="custom">📍 Reference: Zero Mile / Sitabuldi</option>
+                </select>
+
+                <button type="button" class="btn btn-primary" onclick="getLocationAndSearch()">📍 Find Near Me</button>
+                <button type="button" class="btn btn-outline" onclick="resetAllBookingFilters()">↺ Reset</button>
+            </div>
+
+            <div class="filters-row">
+                <div class="filters-select-group">
+                    <select id="filterDistance" onchange="applyFilters()">
+                        <option value="all">All Distances</option>
+                        <option value="short">Short (0 - 4 km)</option>
+                        <option value="medium">Medium (4 - 10 km)</option>
+                        <option value="long">Long (10 - 18 km)</option>
+                        <option value="far">Extended (18+ km)</option>
+                    </select>
+                    <select id="filterSpecialty" onchange="applyFilters()">
+                        <option value="all">All Specialties</option>
+                        <option value="general">General</option>
+                        <option value="dental">Dental</option>
+                        <option value="eye">Eye</option>
+                        <option value="heart">Heart/Cardiology</option>
+                        <option value="children">Children/Pediatrics</option>
+                    </select>
+                </div>
+
+                <div class="quick-chips">
+                    <button type="button" class="filter-chip" onclick="toggleQuickFilter('doctorOnly', this)">🩺 Doctor Available</button>
+                    <button type="button" class="filter-chip" onclick="toggleQuickFilter('bedsOnly', this)">🛏️ Beds Free</button>
+                    <button type="button" class="filter-chip" onclick="toggleQuickFilter('ambulanceOnly', this)">🚑 Ambulance Ready</button>
+                    <button type="button" class="filter-chip" onclick="toggleQuickFilter('bloodOnly', this)">🩸 Blood Available</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Split Workspace: Selective OpenStreetMap + Live Hospital Cards -->
+    <main class="booking-workspace">
+        <div class="map-column">
+            <div class="map-card">
+                <div id="map"></div>
+                <div class="map-legend">
+                    <div class="legend-items">
+                        <span><span class="legend-dot" style="background:#10b981;"></span>Available</span>
+                        <span><span class="legend-dot" style="background:#f59e0b;"></span>Limited Beds</span>
+                        <span><span class="legend-dot" style="background:#ef4444;"></span>Full / On-Call</span>
+                        <span><span class="legend-dot" style="background:#2563eb;"></span>Your Location</span>
+                    </div>
+                    <span style="font-weight:700; color:#0f172a;">Only Google Sheet hospitals shown</span>
+                </div>
+            </div>
+        </div>
+
+        <section>
+            <div class="hospital-results-header">
+                <h3 id="resultsCountLabel" style="font-size: 1rem; color: #071e38;">Loading selective hospitals from Google Sheet...</h3>
+                <span class="badge">Sorted: Nearest First</span>
+            </div>
+            <div id="hospitalList" class="hospital-list">
+                <div class="hospital-card" style="text-align:center; color:#64748b;">
+                    Syncing selective Nagpur hospitals from Google Sheet...
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Appointment Booking & Digital WhatsApp Slip Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeBookingModal()">&times;</span>
+
+            <div id="bookingFormView">
+                <h3 style="font-size:1.3rem; font-weight:800; color:#071e38;" id="bookHosName">Book Appointment</h3>
+                <p id="bookHosMeta" style="font-size:0.86rem; color:#64748b; margin-bottom:16px;"></p>
+
+                <div class="input-row-2">
+                    <div class="form-group">
+                        <label>Patient Name:</label>
+                        <input type="text" id="bookPatientName" placeholder="Full name">
+                    </div>
+                    <div class="form-group">
+                        <label>Mobile Number:</label>
+                        <input type="tel" id="bookPatientPhone" placeholder="10-digit number" maxlength="10">
+                    </div>
+                </div>
+
+                <div class="input-row-2">
+                    <div class="form-group">
+                        <label>Preferred Date:</label>
+                        <input type="date" id="bookVisitDate">
+                    </div>
+                    <div class="form-group">
+                        <label>Time Slot:</label>
+                        <select id="bookTimeSlot">
+                            <option value="09:30 AM - 10:00 AM">09:30 AM - 10:00 AM</option>
+                            <option value="10:30 AM - 11:00 AM">10:30 AM - 11:00 AM</option>
+                            <option value="12:00 PM - 12:30 PM">12:00 PM - 12:30 PM</option>
+                            <option value="04:00 PM - 04:30 PM">04:00 PM - 04:30 PM</option>
+                            <option value="06:30 PM - 07:00 PM">06:30 PM - 07:00 PM</option>
+                            <option value="Immediate Emergency">Immediate Emergency</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Visit Purpose / Department:</label>
+                    <select id="bookVisitType">
+                        <option value="OPD Consultation">OPD Consultation</option>
+                        <option value="Emergency / Trauma">Emergency / Trauma</option>
+                        <option value="Bed / ICU Admission Inquiry">Bed / ICU Admission Inquiry</option>
+                        <option value="Blood Bank Request">Blood Bank Request</option>
+                        <option value="Cardiology / Heart Checkup">Cardiology / Heart Checkup</option>
+                        <option value="Pediatrics / Child Care">Pediatrics / Child Care</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Symptoms / Notes:</label>
+                    <input type="text" id="bookReason" placeholder="Briefly describe symptoms or bed/blood requirement">
+                </div>
+
+                <label style="display:flex; align-items:center; gap:9px; font-size:0.88rem; font-weight:700; margin-bottom:16px; cursor:pointer;">
+                    <input type="checkbox" id="bookNeedAmbulance" style="width:17px; height:17px;">
+                    🚑 Request Ambulance Dispatch with this booking (if available)
+                </label>
+
+                <button type="button" class="save-btn" onclick="confirmAppointmentBooking()">
+                    ✓ Confirm Slot &amp; Generate Digital Slip
+                </button>
+            </div>
+
+            <div id="bookingSlipView" style="display:none;">
+                <h3 style="font-size:1.3rem; font-weight:800; color:#065f46;">✓ Appointment Slip Ready</h3>
+                <p id="slipSyncStatusNote" style="font-size:0.84rem; color:#475569; margin-top:4px;"></p>
+
+                <div class="slip-box" id="slipDetailsContainer"></div>
+
+                <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                    <button type="button" class="btn btn-emerald" style="flex:1;" onclick="sendSlipOnWhatsApp()">
+                        💬 Send Slip on WhatsApp
+                    </button>
+                    <button type="button" class="btn btn-outline" onclick="window.print()">🖨️ Print</button>
+                    <button type="button" class="btn btn-primary" onclick="closeBookingModal()">Done</button>
+                </div>
+            </div>
         </div>
     </div>
 
-    <!-- Hospital List Results -->
-    <div id="hospitalList" class="hospital-list">
-        <p style="text-align:center; color:gray;">Loading hospitals in Nagpur...</p>
-    </div>
-
-    <!-- Leaflet Map Library (FREE Map) -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="sheet-config.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
