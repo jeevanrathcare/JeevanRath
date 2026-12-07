@@ -1,15 +1,17 @@
 {
-  "name": "Jeevan Rath",
+  "name": "Jeevan Rath - Smart Healthcare & Emergency Navigator",
   "short_name": "JeevanRath",
+  "description": "Real-time selective hospital finder, live bed/doctor/ambulance/blood availability via Google Sheets, instant slot booking, and Jeevan File medical vault.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#001f3f",
+  "background_color": "#061529",
+  "theme_color": "#0a2540",
+  "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "logo.jpeg",
+      "src": "logo.svg",
       "sizes": "512x512",
-      "type": "image/jpeg",
+      "type": "image/svg+xml",
       "purpose": "any maskable"
     }
   ]
