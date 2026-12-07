@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile &amp; Jeevan ID - Jeevan Rath</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <button onclick="window.location.href='home.html'" class="icon-btn">◀ Home</button>
+            <div class="brand-chip" onclick="window.location.href='home.html'">
+                <img src="logo.svg" alt="Jeevan Rath">
+                <span>Patient Profile</span>
+            </div>
+        </div>
+        <div class="nav-right">
+            <button class="icon-btn" onclick="openSettingsModal()">⚙️ Sheet Settings</button>
+            <button class="icon-btn" style="background:rgba(239,68,68,0.25); border-color:rgba(239,68,68,0.45);" onclick="logoutUser()">⏻ Sign Out</button>
+        </div>
+    </nav>
+
+    <main class="profile-shell">
+        <!-- Left Column: Digital Jeevan Health ID Card + Edit Profile -->
+        <section style="display:grid; gap:20px;">
+            <div class="jeevan-id-card">
+                <div class="id-card-top">
+                    <div>
+                        <div style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.08em; color:#99f6e4; font-weight:700;">
+                            Jeevan Rath Digital Health Card
+                        </div>
+                        <div style="font-size:1.25rem; font-weight:800;" id="cardUserName">Patient Name</div>
+                    </div>
+                    <img src="logo.svg" alt="Jeevan Rath" style="width:42px; height:42px; border-radius:10px;">
+                </div>
+
+                <div class="id-card-number" id="cardJeevanId">JEEVAN-0000</div>
+
+                <div class="id-card-meta">
+                    <div>
+                        <span>Mobile</span>
+                        <strong id="cardUserMobile">-</strong>
+                    </div>
+                    <div>
+                        <span>Blood Group</span>
+                        <strong id="cardUserBlood">O+</strong>
+                    </div>
+                    <div>
+                        <span>Email</span>
+                        <strong id="cardUserEmail">-</strong>
+                    </div>
+                    <div>
+                        <span>Emergency Contact</span>
+                        <strong id="cardUserEmergency">Not Set</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <h3 style="font-size:1.15rem; font-weight:800; color:#071e38; margin-bottom:14px;">Edit Health Profile</h3>
+                <div class="form-group">
+                    <label>Full Name:</label>
+                    <input type="text" id="profName">
+                </div>
+                <div class="input-row-2">
+                    <div class="form-group">
+                        <label>Email ID:</label>
+                        <input type="email" id="profEmail">
+                    </div>
+                    <div class="form-group">
+                        <label>Mobile Number:</label>
+                        <input type="tel" id="profMobile" readonly style="opacity:0.75;">
+                    </div>
+                </div>
+                <div class="input-row-2">
+                    <div class="form-group">
+                        <label>Blood Group:</label>
+                        <select id="profBloodGroup">
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Emergency Contact:</label>
+                        <input type="tel" id="profEmergencyContact" placeholder="Family mobile number">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Known Allergies / Medical Conditions:</label>
+                    <input type="text" id="profAllergies" placeholder="e.g. Penicillin allergy, Diabetes">
+                </div>
+                <button type="button" class="save-btn" onclick="saveProfileDetails()">Save Profile Updates</button>
+            </div>
+        </section>
+
+        <!-- Right Column: Appointment Bookings & WhatsApp Slips History -->
+        <section class="panel-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; gap:10px;">
+                <div>
+                    <h3 style="font-size:1.15rem; font-weight:800; color:#071e38;">My Hospital Bookings</h3>
+                    <p style="font-size:0.84rem; color:#64748b;">Appointments booked from the selective Nagpur hospital network.</p>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="window.location.href='booking.html'">+ New Booking</button>
+            </div>
+
+            <div id="bookingHistoryList">
+                <p style="color:#64748b;">Loading bookings...</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="sheet-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
