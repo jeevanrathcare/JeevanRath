@@ -3,61 +3,154 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jeevan Rath - Login</title>
-
-    <link rel="icon" type="image/jpeg" href="logo.jpeg">
-<link rel="manifest" href="manifest.json">
-    <!-- Link to CSS -->
+    <title>Jeevan Rath - Patient Login &amp; Digital Health ID</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="login-body">
-    <div class="login-container">
-        <h2>Welcome to Jeevan Rath</h2>
-        
-        <!-- Registration / Login Form -->
-        <div id="loginForm">
-            <input type="text" id="name" placeholder="Full Name" required>
-            <select id="accountType">
-                <option value="patient">Patient</option>
-        
-            </select>
-            <input type="text" id="year" placeholder="Year (e.g., 2024)">
-            <input type="email" id="email" placeholder="Email ID" required>
-            <input type="tel" id="mobile" placeholder="Mobile Number" maxlength="10" required>
-            <button onclick="sendOTP()">Send OTP</button>
-        </div>
+    <main class="auth-shell">
+        <!-- Left Medical Showcase Panel -->
+        <section class="auth-showcase">
+            <div class="auth-brand-row">
+                <img src="logo.svg" alt="Jeevan Rath Logo">
+                <div>
+                    <h1>Jeevan Rath</h1>
+                    <span>Smart Healthcare &amp; Emergency Navigator</span>
+                </div>
+            </div>
 
-        <!-- OTP Verification Form -->
-        <div id="otpForm" style="display: none;">
-            <p>OTP sent to <span id="displayEmail"></span></p>
-            <input type="text" id="otpInput" placeholder="Enter 6-digit OTP" maxlength="6">
-            <button onclick="verifyOTP()">Verify & Login</button>
-        </div>
-    </div>
-    <!-- Link to JS -->
+            <div class="auth-hero-copy">
+                <h2>Live Selective Hospital Availability at Your Fingertips.</h2>
+                <p>
+                    Real-time doctor rosters, ICU &amp; oxygen bed counts, ambulance dispatch numbers,
+                    and blood bank stock synced directly from verified Google Sheets onto an interactive OpenStreetMap.
+                </p>
 
-    <!-- Mobile Console (Eruda) 36,37,38-->
-<script src="https://cdn.jsdelivr.net/npm/eruda"></script>
-<script>eruda.init();</script>
+                <div class="auth-feature-list">
+                    <div class="auth-feature-item">
+                        <div class="auth-feature-icon">🏥</div>
+                        <div><strong>Selective Verified Hospitals</strong> — Only curated hospitals from your live Google Sheet appear in search &amp; map results.</div>
+                    </div>
+                    <div class="auth-feature-item">
+                        <div class="auth-feature-icon">🚑</div>
+                        <div><strong>Live Beds, Doctors, Ambulance &amp; Blood</strong> — Instant availability updates with proper road distances &amp; ETA.</div>
+                    </div>
+                    <div class="auth-feature-item">
+                        <div class="auth-feature-icon">📁</div>
+                        <div><strong>Jeevan File Vault &amp; WhatsApp Slips</strong> — Store prescriptions via camera and book appointments in seconds.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="font-size: 0.8rem; color: #94a3b8;">
+                Nagpur Healthcare Network · 100% Free Patient Access
+            </div>
+        </section>
+
+        <!-- Right Login / OTP Card -->
+        <section class="login-container">
+            <div class="login-header">
+                <h2>Welcome to Jeevan Rath</h2>
+                <p>Sign in or register to activate your <strong class="mono">JEEVAN-ID</strong>.</p>
+            </div>
+
+            <!-- Quick Continue Banner if already authenticated -->
+            <div id="alreadyLoggedInBanner" class="otp-banner" style="display: none; justify-content: space-between; align-items: center; gap: 10px;">
+                <div>
+                    Signed in as <strong id="loggedInUserLabel">Patient</strong>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" onclick="window.location.href='home.html'">Continue →</button>
+            </div>
+
+            <!-- Registration / Login Form -->
+            <div id="loginForm">
+                <div class="input-field">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="e.g. Aarav Sharma" required>
+                </div>
+
+                <div class="input-row-2">
+                    <div class="input-field">
+                        <label for="accountType">Account Type</label>
+                        <select id="accountType">
+                            <option value="patient">Patient</option>
+                        </select>
+                    </div>
+                    <div class="input-field">
+                        <label for="year">Year</label>
+                        <input type="text" id="year" placeholder="e.g., 2026" value="2026">
+                    </div>
+                </div>
+
+                <div class="input-field">
+                    <label for="email">Email ID</label>
+                    <input type="email" id="email" placeholder="name@example.com" required>
+                </div>
+
+                <div class="input-field">
+                    <label for="mobile">Mobile Number (10 Digits)</label>
+                    <input type="tel" id="mobile" placeholder="98XXXXXXXX" maxlength="10" required>
+                </div>
+
+                <button type="button" class="btn btn-primary" style="width: 100%; margin-top: 6px;" onclick="sendOTP()">
+                    Send OTP &amp; Continue →
+                </button>
+            </div>
+
+            <!-- OTP Verification Form -->
+            <div id="otpForm" style="display: none;">
+                <div class="otp-banner">
+                    <div>OTP sent to <strong id="displayEmail"></strong></div>
+                    <div class="otp-demo-chip">
+                        <span>Demo OTP: <strong id="demoOtpCode" class="mono">------</strong></span>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="autofillDemoOTP()">Auto-Fill</button>
+                    </div>
+                </div>
+
+                <div class="input-field">
+                    <label for="otpInput">6-Digit Verification Code</label>
+                    <input type="text" id="otpInput" class="mono" placeholder="Enter 6-digit OTP" maxlength="6" style="letter-spacing: 0.25em; font-size: 1.15rem; text-align: center;">
+                </div>
+
+                <div style="display: grid; gap: 10px;">
+                    <button type="button" class="btn btn-emerald" style="width: 100%;" onclick="verifyOTP()">
+                        ✓ Verify &amp; Login
+                    </button>
+                    <button type="button" class="btn btn-outline" style="width: 100%;" onclick="backToLoginForm()">
+                        ← Change Details
+                    </button>
+                </div>
+            </div>
+
+            <p class="auth-footer-note">
+                Secured local session · Optional Google Sheets &amp; Firebase sync ready
+            </p>
+        </section>
+    </main>
+
+    <!-- Mobile Console (Eruda) -->
+    <script src="https://cdn.jsdelivr.net/npm/eruda"></script>
+    <script>if (window.eruda) eruda.init();</script>
+    <script src="sheet-config.js"></script>
     <script src="script.js"></script>
     <script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
-  // Your web app's Firebase configuration
-  const firebaseConfig = {
-    apiKey: "AIzaSyB4HO1hFwT8Q-tFBuByDzpQ6CZZ1u9n4vM",
-    authDomain: "jeevanrath-4dcb8.firebaseapp.com",
-    projectId: "jeevanrath-4dcb8",
-    storageBucket: "jeevanrath-4dcb8.firebasestorage.app",
-    messagingSenderId: "421956923353",
-    appId: "1:421956923353:web:01b29d7c8b88c05dd573c8"
-  };
+      const firebaseConfig = {
+        apiKey: "AIzaSyB4HO1hFwT8Q-tFBuByDzpQ6CZZ1u9n4vM",
+        authDomain: "jeevanrath-4dcb8.firebaseapp.com",
+        projectId: "jeevanrath-4dcb8",
+        storageBucket: "jeevanrath-4dcb8.firebasestorage.app",
+        messagingSenderId: "421956923353",
+        appId: "1:421956923353:web:01b29d7c8b88c05dd573c8"
+      };
 
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-</script>
+      try {
+        initializeApp(firebaseConfig);
+      } catch (e) {
+        console.warn("Firebase init skipped:", e);
+      }
+    </script>
 </body>
 </html>
