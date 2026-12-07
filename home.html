@@ -4,51 +4,149 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home - Jeevan Rath</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <!-- Navbar -->
     <nav class="navbar">
         <div class="nav-left">
+            <div class="brand-chip" onclick="window.location.href='home.html'">
+                <img src="logo.svg" alt="Jeevan Rath">
+                <span>Jeevan Rath</span>
+            </div>
             <button onclick="window.location.href='menu.html'" class="icon-btn">☰ Menu</button>
         </div>
+
         <div class="nav-center">
-            <!-- Full Screen Button -->
+            <div class="sheet-status-pill demo" data-sheet-status-pill onclick="openSettingsModal()" title="Click to configure Google Sheet Backend">
+                <span class="pulse-dot"></span> Connecting Sheet...
+            </div>
             <button onclick="toggleFullScreen()" class="icon-btn">⛶ Full Screen</button>
         </div>
+
         <div class="nav-right">
-            <button class="icon-btn" onclick="alert('Settings page coming soon!')">⚙️ Settings</button>
-            <button onclick="window.location.href='profile.html'" class="icon-btn">👤 Profile</button>
+            <button class="icon-btn" onclick="openSettingsModal()">⚙️ Sheet Settings</button>
+            <button onclick="window.location.href='profile.html'" class="icon-btn primary-nav-btn">👤 Profile</button>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <div class="hero-section">
-        <button class="book-now-btn" onclick="window.location.href='booking.html'">BOOK NOW</button>
-        
-        <div class="hero-content">
-            <h1>Book Nearby Hospitals &<br>Doctors — 100% FREE!</h1>
-            <ul>
-                <li>Instant Slot Booking</li>
-                <li>Direct WhatsApp Slip</li>
-                <li>24/7 Emergency Support</li>
-            </ul>
-        </div>
-        <p class="tagline">Professional Health & Emergency Services.</p>
-    </div>
+    <section class="hero-section">
+        <div class="hero-inner">
+            <div class="hero-content-wrap">
+                <div class="hero-pill">
+                    <span class="pulse-dot"></span> Nagpur Selective Hospital Network · Live Google Sheet Sync
+                </div>
 
-    <!-- Full Screen Script -->
-    <script>
-        function toggleFullScreen() {
-            if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen();
-            } else {
-                if (document.exitFullscreen) {
-                    document.exitFullscreen();
-                }
-            }
-        }
-    </script>
+                <h1>Book Nearby Hospitals &amp;<br>Doctors — 100% FREE!</h1>
+                <p class="hero-subtext">
+                    Real-time visibility into verified Nagpur hospitals from your Google Sheet — check doctor availability,
+                    free ICU &amp; general beds, ambulance numbers, blood bank stock, and exact distances before you travel.
+                </p>
+
+                <ul class="hero-highlights">
+                    <li>⚡ Instant Slot Booking</li>
+                    <li>💬 Direct WhatsApp Slip</li>
+                    <li>🚑 24/7 Emergency Support</li>
+                    <li>🩸 Live Blood &amp; Bed Status</li>
+                </ul>
+
+                <div class="hero-cta-row">
+                    <button class="book-now-btn" onclick="window.location.href='booking.html'">BOOK NOW →</button>
+                    <button class="btn btn-outline" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.28);" onclick="window.location.href='jeevanfile.html'">
+                        📁 Open Jeevan File
+                    </button>
+                    <button class="btn btn-outline" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.28);" onclick="openSettingsModal()">
+                        🔗 Connect Google Sheet
+                    </button>
+                </div>
+
+                <p class="tagline">Professional Health &amp; Emergency Services.</p>
+            </div>
+
+            <!-- Live Google Sheet Telemetry Preview Card -->
+            <aside class="hero-telemetry-card">
+                <div class="telemetry-head">
+                    <h3>📊 Live Selective Network Telemetry</h3>
+                    <button type="button" class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.24);" onclick="syncHospitalsNow(false)">
+                        ⟳ Refresh
+                    </button>
+                </div>
+
+                <div class="telemetry-grid">
+                    <div class="telemetry-stat">
+                        <div class="stat-label">Selective Hospitals</div>
+                        <div class="stat-val" id="homeStatHospitals">--</div>
+                        <div class="stat-sub">Sheet-verified only</div>
+                    </div>
+                    <div class="telemetry-stat">
+                        <div class="stat-label">Beds Available</div>
+                        <div class="stat-val" id="homeStatBeds">--</div>
+                        <div class="stat-sub">ICU · Oxygen · Ward</div>
+                    </div>
+                    <div class="telemetry-stat">
+                        <div class="stat-label">Doctors On Duty</div>
+                        <div class="stat-val" id="homeStatDoctors">--</div>
+                        <div class="stat-sub">Live roster count</div>
+                    </div>
+                    <div class="telemetry-stat">
+                        <div class="stat-label">Ambulances Ready</div>
+                        <div class="stat-val" id="homeStatAmbulances">--</div>
+                        <div class="stat-sub">Direct call enabled</div>
+                    </div>
+                </div>
+
+                <div class="telemetry-hospital-mini-list" id="homeMiniHospitalList">
+                    <div class="mini-hos-row">Loading selective hospitals from Google Sheet...</div>
+                </div>
+
+                <div id="homeTelemetrySource" style="margin-top:12px; font-size:0.76rem; color:#94a3b8;">
+                    Syncing with Google Sheet...
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- Quick Services Grid -->
+    <section class="home-section">
+        <div class="section-header-row">
+            <div>
+                <h2>Complete Patient Command Center</h2>
+                <p style="color:#64748b; font-size:0.92rem;">Access selective Nagpur hospitals, digital medical records, and your Jeevan ID in one place.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="window.location.href='booking.html'">Open Live Map →</button>
+        </div>
+
+        <div class="quick-actions-grid">
+            <div class="action-card" onclick="window.location.href='booking.html'">
+                <div class="action-card-icon">🗺️</div>
+                <h3>Selective Hospital Map</h3>
+                <p>Search &amp; filter ONLY the selective hospitals maintained in your Google Sheet with accurate road distances.</p>
+            </div>
+
+            <div class="action-card" onclick="window.location.href='jeevanfile.html'">
+                <div class="action-card-icon">📁</div>
+                <h3>Jeevan File Vault</h3>
+                <p>Capture prescriptions with your rear camera or gallery, track fees, and keep your complete medical history.</p>
+            </div>
+
+            <div class="action-card" onclick="window.location.href='profile.html'">
+                <div class="action-card-icon">🪪</div>
+                <h3>Jeevan ID &amp; Slips</h3>
+                <p>View your digital JEEVAN-ID health card, blood group, emergency contact, and appointment booking history.</p>
+            </div>
+
+            <div class="action-card" onclick="openSettingsModal()">
+                <div class="action-card-icon">📊</div>
+                <h3>Google Sheet Sync</h3>
+                <p>Connect your Google Sheet or Apps Script /exec URL so every sheet edit updates the website automatically.</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="sheet-config.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
