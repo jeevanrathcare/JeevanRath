@@ -1,148 +1,156 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jeevan Rath Hospital Portal — Doctor Authentication</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="hospital-style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeevan Rath - Patient Login &amp; Digital Health ID</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
 </head>
-<body class="login-body" data-page="login">
-  <main class="login-shell animate-slide-up">
-    <!-- Left Brand Showcase -->
-    <section class="login-brand-panel animate-fade-in">
-      <div>
-        <div class="brand-logo-wrap">
-          <div class="brand-logo-icon">
-            <img src="jeevanrath-logo.png" alt="Jeevan Rath Logo" class="brand-logo-img" />
-          </div>
-          <div class="brand-logo-text">
-            <h2>Jeevan Rath HMS</h2>
-            <span>Smart Hospital Command Center</span>
-          </div>
-        </div>
+<body class="login-body">
+    <main class="auth-shell">
+        <!-- Left Medical Showcase Panel -->
+        <section class="auth-showcase">
+            <div class="auth-brand-row">
+                <img src="logo.png" alt="Jeevan Rath Logo">
+                <div>
+                    <h1>Jeevan Rath</h1>
+                    <span>Smart Healthcare &amp; Emergency Navigator</span>
+                </div>
+            </div>
 
-        <div class="login-hero-copy">
-          <h1>Precision Care, Unified Operations.</h1>
-          <p>
-            Manage live hospital capacity, ambulance dispatch, blood bank inventory,
-            daily status, and community announcements from one secure dashboard.
-          </p>
-        </div>
-      </div>
+            <div class="auth-hero-copy">
+                <h2>Live Selective Hospital Availability at Your Fingertips.</h2>
+                <p>
+                    Real-time doctor rosters, ICU &amp; oxygen bed counts, ambulance dispatch numbers,
+                    and blood bank stock synced directly from verified Google Sheets onto an interactive OpenStreetMap.
+                </p>
 
-      <ul class="login-feature-list">
-        <li>
-          <span class="login-feature-dot">✓</span>
-          <span>Lockable daily operations to skip repetitive entry</span>
-        </li>
-        <li>
-          <span class="login-feature-dot">✓</span>
-          <span>Live 24-hour analog &amp; digital command clock</span>
-        </li>
-        <li>
-          <span class="login-feature-dot">✓</span>
-          <span>Real-time Google Sheets database synchronization</span>
-        </li>
-      </ul>
-    </section>
+                <div class="auth-feature-list">
+                    <div class="auth-feature-item">
+                        <div class="auth-feature-icon">🏥</div>
+                        <div><strong>Selective Verified Hospitals</strong> — Only curated hospitals from your live Google Sheet appear in search &amp; map results.</div>
+                    </div>
+                    <div class="auth-feature-item">
+                        <div class="auth-feature-icon">🚑</div>
+                        <div><strong>Live Beds, Doctors, Ambulance &amp; Blood</strong> — Instant availability updates with proper road distances &amp; ETA.</div>
+                    </div>
+                    <div class="auth-feature-item">
+                        <div class="auth-feature-icon">📁</div>
+                        <div><strong>Jeevan File Vault &amp; WhatsApp Slips</strong> — Store prescriptions via camera and book appointments in seconds.</div>
+                    </div>
+                </div>
+            </div>
 
-    <!-- Right Login Form -->
-    <section class="login-form-panel animate-fade-in delay-1">
-      <div class="login-form-header">
-        <span class="badge badge-pink" style="margin-bottom: 10px;">Authorized Personnel Only</span>
-        <h2>Doctor Sign In</h2>
-        <p>Enter your credentials and verified Doctor Auth Code to continue.</p>
-      </div>
+            <div style="font-size: 0.8rem; color: #94a3b8;">
+                Nagpur Healthcare Network · 100% Free Patient Access
+            </div>
+        </section>
 
-      <div id="loginErrorBox" class="login-error" role="alert" aria-live="polite">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <circle cx="12" cy="12" r="10" />
-          <line x1="12" y1="8" x2="12" y2="12" />
-          <line x1="12" y1="16" x2="12.01" y2="16" />
-        </svg>
-        <span id="loginErrorText">Invalid Doctor Auth Code.</span>
-      </div>
+        <!-- Right Login / OTP Card -->
+        <section class="login-container">
+            <div class="login-header">
+                <h2>Welcome to Jeevan Rath</h2>
+                <p>Sign in or register to activate your <strong class="mono">JEEVAN-ID</strong>.</p>
+            </div>
 
-      <form id="loginForm" novalidate>
-        <div class="form-group">
-          <label for="loginName">Doctor / Admin Name</label>
-          <div class="input-wrap">
-            <span class="input-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                <circle cx="12" cy="7" r="4" />
-              </svg>
-            </span>
-            <input
-              type="text"
-              id="loginName"
-              class="form-control"
-              placeholder="Dr. Ananya Sharma"
-              required
-              autocomplete="name"
-            />
-          </div>
-        </div>
+            <!-- Quick Continue Banner if already authenticated -->
+            <div id="alreadyLoggedInBanner" class="otp-banner" style="display: none; justify-content: space-between; align-items: center; gap: 10px;">
+                <div>
+                    Signed in as <strong id="loggedInUserLabel">Patient</strong>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" onclick="window.location.href='home.html'">Continue →</button>
+            </div>
 
-        <div class="form-group">
-          <label for="loginEmail">Hospital Email Address</label>
-          <div class="input-wrap">
-            <span class="input-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="2" y="4" width="20" height="16" rx="2" />
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-              </svg>
-            </span>
-            <input
-              type="email"
-              id="loginEmail"
-              class="form-control"
-              placeholder="doctor@citycarehospital.org"
-              required
-              autocomplete="email"
-            />
-          </div>
-        </div>
+            <!-- Registration / Login Form -->
+            <div id="loginForm">
+                <div class="input-field">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="e.g. Aarav Sharma" required>
+                </div>
 
-        <div class="form-group">
-          <label for="loginAuthCode">Doctor Auth Code</label>
-          <div class="input-wrap">
-            <span class="input-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-              </svg>
-            </span>
-            <input
-              type="text"
-              id="loginAuthCode"
-              class="form-control"
-              placeholder="Enter Doctor Auth Code"
-              required
-              autocomplete="off"
-            />
-          </div>
-          <div class="auth-hint">
-            <span>Valid codes:</span>
-            <button type="button" class="code-chip" data-fill-code="DOC-101">DOC-101</button>
-            <button type="button" class="code-chip" data-fill-code="CITY-CARE">CITY-CARE</button>
-          </div>
-        </div>
+                <div class="input-row-2">
+                    <div class="input-field">
+                        <label for="accountType">Account Type</label>
+                        <select id="accountType">
+                            <option value="patient">Patient</option>
+                        </select>
+                    </div>
+                    <div class="input-field">
+                        <label for="year">Year</label>
+                        <input type="text" id="year" placeholder="e.g., 2026" value="2026">
+                    </div>
+                </div>
 
-        <button type="submit" class="btn btn-primary login-submit-btn">
-          <span>Access Hospital Dashboard</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M5 12h14M12 5l7 7-7 7" />
-          </svg>
-        </button>
-      </form>
-    </section>
-  </main>
+                <div class="input-field">
+                    <label for="email">Email ID</label>
+                    <input type="email" id="email" placeholder="name@example.com" required>
+                </div>
 
-  <script src="config.js"></script>
-  <script src="hospital-script.js"></script>
+                <div class="input-field">
+                    <label for="mobile">Mobile Number (10 Digits)</label>
+                    <input type="tel" id="mobile" placeholder="98XXXXXXXX" maxlength="10" required>
+                </div>
+
+                <button type="button" class="btn btn-primary" style="width: 100%; margin-top: 6px;" onclick="sendOTP()">
+                    Send OTP &amp; Continue →
+                </button>
+            </div>
+
+            <!-- OTP Verification Form -->
+            <div id="otpForm" style="display: none;">
+                <div class="otp-banner">
+                    <div>OTP sent to <strong id="displayEmail"></strong></div>
+                    <div class="otp-demo-chip">
+                        <span>Demo OTP: <strong id="demoOtpCode" class="mono">------</strong></span>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="autofillDemoOTP()">Auto-Fill</button>
+                    </div>
+                </div>
+
+                <div class="input-field">
+                    <label for="otpInput">6-Digit Verification Code</label>
+                    <input type="text" id="otpInput" class="mono" placeholder="Enter 6-digit OTP" maxlength="6" style="letter-spacing: 0.25em; font-size: 1.15rem; text-align: center;">
+                </div>
+
+                <div style="display: grid; gap: 10px;">
+                    <button type="button" class="btn btn-emerald" style="width: 100%;" onclick="verifyOTP()">
+                        ✓ Verify &amp; Login
+                    </button>
+                    <button type="button" class="btn btn-outline" style="width: 100%;" onclick="backToLoginForm()">
+                        ← Change Details
+                    </button>
+                </div>
+            </div>
+
+            <p class="auth-footer-note">
+                Secured local session · Optional Google Sheets &amp; Firebase sync ready
+            </p>
+        </section>
+    </main>
+
+    <!-- Mobile Console (Eruda) -->
+    <script src="https://cdn.jsdelivr.net/npm/eruda"></script>
+    <script>if (window.eruda) eruda.init();</script>
+    <script src="sheet-config.js"></script>
+    <script src="script.js"></script>
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyB4HO1hFwT8Q-tFBuByDzpQ6CZZ1u9n4vM",
+        authDomain: "jeevanrath-4dcb8.firebaseapp.com",
+        projectId: "jeevanrath-4dcb8",
+        storageBucket: "jeevanrath-4dcb8.firebasestorage.app",
+        messagingSenderId: "421956923353",
+        appId: "1:421956923353:web:01b29d7c8b88c05dd573c8"
+      };
+
+      try {
+        initializeApp(firebaseConfig);
+      } catch (e) {
+        console.warn("Firebase init skipped:", e);
+      }
+    </script>
 </body>
 </html>
